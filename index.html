@@ -2,563 +2,275 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>RosemaryDude Website</title>
-
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<audio id="bg-music" loop hidden>
-    <source src="https://storage.eversiege.network/shareables/non4ebk9bwyo/Ya%20Soshla%20S%20Uma%20%28Very%20First%20Version%29.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="radio-stream" loop hidden>
-    <source src="https://fm.lisikpng.com/FoxFM" type="audio/mpeg">
-</audio>
-<audio id="sfx-run" src="https://storage.eversiege.network/shareables/non4ebk9bwyo/engineer_no01.mp3"></audio>
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<title>RosemaryDude Website</title>
 <style>
+:root{--cy:#00ffff;--mg:#ff4dff;--ye:#ffff00;--tx:#f9e6ff;--dim:#b79bc9;--fr:#1fb5bd}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#0a0212;color:var(--tx);font:15px/1.5 "DejaVu Sans Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:var(--ye)} a:hover{background:var(--ye);color:#000;text-decoration:none}
+:focus-visible{outline:1px dashed var(--ye);outline-offset:3px}
+pre{margin:0;font:inherit}
+::selection{background:var(--mg);color:#000}
 
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: "Oswald ", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-    color: hsl(294, 100%, 95%);
-    background: url("https://storage.eversiege.network/shareables/pqdpzztdxu3w/background.jpg") no-repeat center center fixed;
-    background-size: cover;
-    text-shadow: 1px 1px 2px #000;
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
+/* frames made of characters: the script fills .t .b .l .r */
+[data-box]{position:relative;background:rgba(13,3,24,.88)}
+.e{position:absolute;overflow:hidden;white-space:pre;color:var(--fr);line-height:16px;font-size:14px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.e.t,.e.b{left:0;right:0;height:16px}.e.t{top:0}.e.b{bottom:0}
+.e.l,.e.r{top:16px;bottom:16px;width:1ch}.e.l{left:0}.e.r{right:0}
+.e i{position:absolute;right:0;font-style:normal;background:#0d0318}
+.e b{color:var(--ye);font-weight:400}
+
+.main-window{width:100%;max-width:860px;display:flex;padding:16px 1ch}
+.content-area{flex:1;min-width:0;padding:16px 24px 20px}
+.sidebar{position:relative;width:262px;flex:none;display:flex;flex-direction:column;padding:10px 6px 6px 2.4ch}
+.sidebar>.e.l{top:0;bottom:0}
+h1{margin:0 0 18px;font-size:15px;font-weight:400}
+#dynamic-title{color:var(--mg);text-shadow:0 0 8px var(--mg)}
+.logo{color:var(--cy);text-shadow:0 0 8px rgba(0,255,255,.6);font-size:13px;line-height:1.15;font-weight:700}
+h2{color:var(--cy);font-size:15px;margin:22px 0 10px;overflow:hidden;white-space:nowrap}
+h2::before{content:"== "}h2::after{content:" ================================================================";color:var(--fr);font-weight:400}
+.tab-content{display:none}.tab-content.active{display:block}
+.custom-list{list-style:none;padding:0;margin:18px 0 0}.custom-list li{display:flex;margin-bottom:8px}
+.custom-list li::before{content:"->";color:var(--ye);margin-right:1.2ch}
+.note{color:var(--dim);font-size:13px}
+.row{display:flex;align-items:baseline;margin:9px 0}
+.row i{flex:1;min-width:3ch;overflow:hidden;white-space:nowrap;color:#7d5c93;font-style:normal;margin:0 1ch;direction:rtl}
+.row em{color:var(--mg);font-style:normal}
+.foot{margin-top:34px;text-align:center;overflow:hidden;white-space:nowrap;color:#7d5c93}
+.foot p{white-space:normal;margin:8px 0 0;color:var(--dim);font-size:12px}
+
+.nav-btn{display:flex;gap:1ch;width:100%;padding:7px 4px;color:var(--cy)}
+.nav-btn::before{content:" ";white-space:pre;color:var(--ye)}
+.nav-btn:hover{background:var(--cy);color:#000}
+.nav-btn:hover::before{color:#000}
+.nav-btn.active{color:#fff;text-shadow:0 0 6px var(--cy)}.nav-btn.active::before{content:">"}
+.nav-btn.active:hover{color:#000;text-shadow:none}
+.nav-btn span{color:var(--mg)}.nav-btn:hover span{color:inherit}
+#cat{display:block;position:relative;width:230px;height:236px;margin:10px auto;color:var(--mg)}
+/* drawn at 12px and scaled down, so a browser's minimum font size cannot break it */
+#cat pre{position:absolute;left:0;top:0;font-size:12px;line-height:9px;font-weight:700;transform:scale(.42);transform-origin:0 0}
+#cat span{position:absolute;left:6px;top:0;font-size:15px;line-height:1;white-space:pre;text-align:left;color:var(--cy)}
+#cat:hover{color:#ff9dff}
+.sidebar-contacts{margin-top:auto;padding:6px 4px}
+.sidebar-contacts h3{margin:0 0 6px;font-size:15px;color:var(--ye)}
+.sidebar-contacts a{display:block;color:var(--cy);text-decoration:none;padding:3px 0}.sidebar-contacts a:hover{background:var(--cy);color:#000}
+
+.key{color:var(--cy);padding:4px 0;white-space:pre}.key:hover{background:var(--cy);color:#000}
+.key.hot{color:var(--mg)}.key.hot:hover{background:var(--mg);color:#000}
+#viz{color:var(--mg);line-height:1.05;margin:16px 0 4px;overflow:hidden;text-shadow:0 0 6px rgba(255,0,255,.5)}
+
+#warning-popup{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:min(92vw,380px);z-index:9;padding:26px 3ch 24px;text-align:center;background:#12031f;box-shadow:0 0 30px rgba(255,0,255,.45);animation:drop .5s steps(8)}
+#warning-popup .e{color:var(--mg)}#warning-popup .e i{background:#12031f}
+#warning-popup p{margin:0 0 12px}
+@keyframes drop{from{top:-180px}}
+
+@media(max-width:760px){
+  body{padding:10px 8px;font-size:14px}
+  .main-window{flex-direction:column}
+  .content-area{padding:14px 10px}
+  .logo{font-size:min(13px,2.6vw)}
+  .sidebar{width:100%;padding:24px 10px 6px}.sidebar>.e.l{display:none}
+  .sidebar::before{content:"----------------------------------------------------------------------------------------------------";position:absolute;top:0;left:0;right:0;overflow:hidden;white-space:nowrap;color:var(--fr)}
+  .nav-btn{padding:10px 4px}.sidebar-contacts a{padding:9px 0}
+  .row{flex-wrap:wrap}.row i{display:none}.row span{width:100%}
 }
-
-
-.main-window {
-    width: 100%;
-    max-width: 800px;
-    background: rgba(15, 5, 25, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 2px solid rgba(0, 255, 255, 0.6);
-    border-radius: 12px;
-    box-shadow: 0 0 25px rgba(224, 0, 255, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.1);
-    display: flex;
-    overflow: hidden;
-    position: relative;
-    z-index: 1;
-}
-
-
-.content-area {
-    flex: 1;
-    padding: 30px;
-}
-
-.content-area h1 {
-    font-size: 2.2em;
-    margin-top: 0;
-    line-height: 1.1;
-    margin-bottom: 20px;
-}
-
-#dynamic-title {
-    color: #ff00ff;
-    text-shadow: 0 0 8px #ff00ff;
-    transition: opacity 0.3s ease;
-}
-
-.static-name {
-    color: #00ffff;
-    text-shadow: 0 0 8px #00ffff;
-}
-
-
-.tab-content {
-    display: none;
-    animation: fadeIn 0.4s ease;
-}
-.tab-content.active {
-    display: block;
-}
-
-.custom-list {
-    list-style: none;
-    padding: 0;
-    margin-top: 20px;
-}
-.custom-list li {
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-}
-.custom-list li::before {
-    content: '▷';
-    color: #ffff00;
-    margin-right: 10px;
-    font-size: 1.2em;
-}
-
-
-.sidebar {
-    width: 250px;
-    border-left: 2px solid rgba(0, 255, 255, 0.4);
-    background: rgba(0, 0, 0, 0.4);
-    display: flex;
-    flex-direction: column;
-}
-
-
-.vertical-nav {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 10px;
-    gap: 5px;
-    margin-top: 10px;
-}
-
-.nav-btn {
-    background: transparent;
-    border: 1px solid transparent;
-    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
-    color: #00ffff;
-    padding: 12px 15px;
-    text-align: left;
-    cursor: pointer;
-    font-size: 1.1em;
-    font-family: inherit;
-    font-weight: bold;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-radius: 4px;
-}
-
-.nav-btn:hover {
-    background: rgba(0, 255, 255, 0.15);
-    color: #fff;
-    padding-left: 20px;
-}
-
-.nav-btn.active {
-    background: linear-gradient(90deg, rgba(0, 255, 255, 0.2) 0%, rgba(0,0,0,0.5) 100%);
-    color: #ffffff;
-    text-shadow: 0 0 5px #00ffff;
-    border: 1px solid #ffcc00;
-    box-shadow: inset 0 0 10px rgba(0,255,255,0.2), 0 0 8px rgba(255, 204, 0, 0.3);
-    border-left: 4px solid #00ffff;
-}
-
-
-.nav-icon {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 4px currentColor);
-}
-
-.sidebar-contacts {
-    padding: 15px;
-    border-top: 2px solid rgba(0, 255, 255, 0.4);
-    background: rgba(0,0,0,0.6);
-}
-.sidebar-contacts h3 {
-    margin: 0 0 10px 0;
-    font-size: 1em;
-    color: #ffff00;
-}
-.contact-icons {
-    display: flex;
-    gap: 10px;
-    justify-content: flex-start;
-}
-.contact-icons a {
-    display: inline-block;
-    width: 30px;
-    height: 30px;
-    background: #3700ff;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 30px;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    border: 1px solid #00ffff;
-    transition: 0.2s;
-}
-.contact-icons a:hover {
-    box-shadow: 0 0 10px #00ffff;
-    transform: scale(1.1);
-}
-
-h2 { color: #00ffff; font-size: 1.3em; border-bottom: 1px dashed rgba(0,255,255,0.4); padding-bottom: 5px; margin-top: 20px; }
-a { color: #ffff00; text-decoration: underline; transition: color 0.2s; }
-a:hover { color: #ff00ff; text-shadow: 0 0 5px #ff00ff; }
-
-.row { 
-    display: flex; 
-    justify-content: space-between; 
-    margin: 10px 0; 
-    padding: 10px 12px; 
-    background: rgba(255,255,255,0.05); 
-    border-radius: 4px; 
-    border-left: 3px solid #3700ff;
-    align-items: center;
-}
-
-
-#warning-popup {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 320px;
-    background: rgba(15, 5, 25, 0.90);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 2px solid rgba(255, 0, 255, 0.8);
-    border-radius: 8px;
-    box-shadow: 0 0 25px rgba(255, 0, 255, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.2);
-    color: hsl(294, 100%, 95%);
-    z-index: 9999;
-    font-family: inherit;
-    animation: slideDown 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-@keyframes slideDown {
-    from { top: -150px; opacity: 0; }
-    to { top: 20px; opacity: 1; }
-}
-
-.warning-header {
-    background: linear-gradient(90deg, rgba(255, 0, 255, 0.4), rgba(0, 255, 255, 0.2));
-    color: #00ffff;
-    padding: 8px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: bold;
-    font-size: 0.95em;
-    border-bottom: 1px solid rgba(0, 255, 255, 0.4);
-    text-shadow: 0 0 5px #00ffff;
-}
-
-#run-away-x {
-    cursor: pointer;
-    background: transparent;
-    color: #ff00ff;
-    border: 1px solid #ff00ff;
-    border-radius: 4px;
-    padding: 2px 6px;
-    font-weight: bold;
-    font-size: 0.85em;
-    transition: all 0.2s ease;
-    text-shadow: 0 0 5px #ff00ff;
-}
-
-#run-away-x:hover {
-    background: #ff00ff;
-    color: #000;
-    box-shadow: 0 0 10px #ff00ff;
-}
-
-.warning-body { padding: 20px; text-align: center; font-size: 0.9em; }
-.warning-body img { width: 60px; margin-bottom: 15px; border-radius: 50%; border: 1px solid #00ffff; box-shadow: 0 0 10px #00ffff; }
-.warning-body p { margin: 0 0 15px 0; line-height: 1.4; }
-
-.warning-btn { 
-    cursor: pointer; 
-    background: transparent; 
-    border: 1px solid #00ffff; 
-    border-radius: 4px;
-    padding: 8px 30px; 
-    font-weight: bold; 
-    font-family: inherit;
-    color: #00ffff;
-    text-shadow: 0 0 5px #00ffff;
-    box-shadow: inset 0 0 8px rgba(0,255,255,0.2);
-    transition: all 0.2s ease;
-}
-.warning-btn:hover {
-    background: rgba(0, 255, 255, 0.2);
-    color: #fff;
-    box-shadow: 0 0 15px #00ffff;
-}
-
-
-@media (max-width: 700px) {
-    body {
-        padding: 12px;
-    }
-
-    .main-window {
-        flex-direction: column;
-    }
-
-    .content-area {
-        padding: 20px 18px;
-    }
-
-    .content-area h1 {
-        font-size: 1.8em;
-    }
-
-    .sidebar {
-        width: 100%;
-        border-left: none;
-        border-top: 2px solid rgba(0, 255, 255, 0.4);
-    }
-
-    .vertical-nav {
-        margin-top: 0;
-    }
-
-    .row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    #warning-popup {
-        width: min(90vw, 320px);
-    }
-}
-
-@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media(prefers-reduced-motion:reduce){#warning-popup{animation:none}}
 </style>
 </head>
-
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<div id="warning-popup">
-    <div class="warning-header">
-        <span>System Warning</span>
+<audio id="bg-music" loop preload="none" src="https://storage.eversiege.network/shareables/non4ebk9bwyo/Ya%20Soshla%20S%20Uma%20%28Very%20First%20Version%29.mp3"></audio>
+<audio id="radio-stream" crossorigin="anonymous" preload="none" src="https://fm.lisikpng.com/FoxFM"></audio>
 
-    </div>
-    <div class="warning-body">
-        
-        <p><b>Hey Hey Buddy!</b><br>Turn on autoplay for live radio and welcome!</p>
-        <button class="warning-btn" onclick="closeAd()">OK</button>
-    </div>
+<div id="warning-popup" data-box="System Warning" role="dialog" aria-label="System Warning">
+  <p><b>Hey Hey Buddy!</b><br>Turn on autoplay for live radio and welcome!</p>
+  <button class="key hot" onclick="closeAd()">[   OK   ]</button>
 </div>
 
-<div class="main-window">
-    
+<div class="main-window" data-box="rosemarydude.html">
+  <div class="content-area">
+    <h1 aria-label="Welcome to Rosemary Dude">
+      <span id="dynamic-title">Welcome to</span>
+<pre class="logo" aria-hidden="true">    ____
+   / __ \____  ________  ____ ___  ____ ________  __
+  / /_/ / __ \/ ___/ _ \/ __ `__ \/ __ `/ ___/ / / /
+ / _, _/ /_/ (__  )  __/ / / / / / /_/ / /  / /_/ /
+/_/ |_|\____/____/\___/_/ /_/ /_/\__,_/_/   \__, /
+                                           /____/
+    ____            __
+   / __ \__  ______/ /__
+  / / / / / / / __  / _ \
+ / /_/ / /_/ / /_/ /  __/
+/_____/\__,_/\__,_/\___/</pre>
+    </h1>
 
-    <div class="content-area">
-        
-        <h1>
-            <span id="dynamic-title" style="animation: blink 3s infinite;">Welcome to</span><br>
-            <span class="static-name">Rosemary Dude</span>
-        </h1>
-        
-        <div id="main" class="tab-content active">
-            <p>
-                <b>English:</b> Hi i'm RosemaryDude I'm 17 Years Old<br>
-                And this is my personal website - a portfolio site with my projects and links.
-            </p>
-            <p>
-                <b>Русский:</b> Привет я Розмариновый Чудик! Мне 17 лет<br>
-                И это мой личный сайт - сайт порфолио с моими проектами и ссылками.
-            </p>
-            <ul class="custom-list">
-                <li>Artist ✎</li>
-                <li>RPG game developer ✩</li>
-                <li>Voice actor</li>
-                <li>Techno geek </li>
-            </ul>
-
-            <div style="margin-top: 40px; text-align: center; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 20px;">
-                <p style="font-size: 0.8em; color: #8a739b;">RosemaryDude 2023-2026 Powered by EVERSIEGE WebStorage</p>
-            </div>
-        </div>
-
-        <div id="projects" class="tab-content">
-            <h2>Game Projects & Development</h2>
-            <p style="font-size: 0.9em; color: #ccc;">Here are the key projects and ongoing developments.</p>
-            
-            <div class="row">
-                <span>ROSEMARY FIELD [In Development!]</span>
-                <a href="https://t.me/rosemfield" target="_blank">Telegram</a>
-            </div>
-            <div class="row">
-                <span>North Collective Studio</span>
-                <a href="https://northcollectivestudio.github.io/" target="_blank">Website</a>
-            </div>
-
-            <h2>Software Releases</h2>
-            <div class="row">
-                <span>RosemDude Cat Deskpet 2003</span>
-                <a href="https://dick.eversiege.pics/shareables/wctqs013warq/RosemDudeCatDeskPet2003-v1.zip" target="_blank">DOWNLOAD .EXE</a>
-            </div>
-        </div>
-
-        <div id="music" class="tab-content">
-            <h2>FoxFM Live Radio</h2>
-            <p style="font-size: 0.9em; color: #ccc;">Background music will pause when you switch to this tab!</p>
-            
-            <div style="margin-top: 20px; display: flex; gap: 10px;">
-                <button onclick="playRadio()" style="padding: 10px 20px; background: #ff00ff; color: #fff; font-weight:bold; cursor:pointer; border:1px solid #fff; border-radius:4px;">PLAY RADIO</button>
-                <button onclick="pauseRadio()" style="padding: 10px 20px; background: transparent; color: #00ffff; font-weight:bold; cursor:pointer; border:1px solid #00ffff; border-radius:4px;">PAUSE</button>
-            </div>
-            <div class="row" style="margin-top: 20px;">
-                <span>Listen externally:</span>
-                <a href="https://fm.lisikpng.com/FoxFM" target="_blank">fm.lisikpng.com/FoxFM</a>
-            </div>
-        </div>
-
-        <div id="fun" class="tab-content">
-            <h2>Files and Fun</h2>
-            <ul class="custom-list">
-                <li><a href="https://storage.eversiege.network/shareables/5rzwptn4cjmk/SwitchboardOS5.1_iPhone3%2C1_Custom_Untether_Logo.ipsw" target="_blank">iPhone 4 NONUI FIRMWARE</a></li>
-                <li><a href="https://storage.eversiege.network/shareables/non4ebk9bwyo/cb6d82d744394e00.mp4" target="_blank">Meme #1 (MP4)</a></li>
-                <li><a href="https://storage.eversiege.network/shareables/non4ebk9bwyo/durov-3000.mp4" target="_blank">Durov 3000 (MP4)</a></li>
-            </ul>
-        </div>
-        
+    <div id="main" class="tab-content active">
+      <p><b>English:</b> Hi i'm RosemaryDude I'm 17 Years Old<br>And this is my personal website - a portfolio site with my projects and links.</p>
+      <p lang="ru"><b>Русский:</b> Привет я Розмариновый Чудик! Мне 17 лет<br>И это мой личный сайт - сайт портфолио с моими проектами и ссылками.</p>
+      <ul class="custom-list"><li>Artist</li><li>RPG game developer</li><li>Voice actor</li><li>Techno geek</li><li>Vibecoder</li></ul>
+      <div class="foot"><span aria-hidden="true">- - - - - - - - - - - - - - - - - - - - - - - -</span><p>(c) 2023-<span id="year">2026</span> RosemaryDude<br>Powered by EVERSIEGE WebStorage</p></div>
     </div>
 
-
-    <div class="sidebar">
-
-        <nav class="vertical-nav">
-            <button class="nav-btn active" onclick="openTab(event, 'main', 'Welcome to')">
-                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> Home
-            </button>
-            <button class="nav-btn" onclick="openTab(event, 'projects', 'Projects of')">
-                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.5 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg> Projects & RosemField
-            </button>
-            <button class="nav-btn" onclick="openTab(event, 'music', 'Radio not from')">
-                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 3v9.28c-.47-.17-.97-.28-1.5-.28C8.01 12 6 14.01 6 16.5S8.01 21 10.5 21c2.31 0 4.2-1.75 4.45-4H15V6h4V3h-7z"/></svg> Fox FM
-            </button>
-            <button class="nav-btn" onclick="openTab(event, 'fun', 'Files from')">
-                <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Files and Fun
-            </button>
-        </nav>
-
-
-<div class="sidebar-contacts">
-    <h3>Contacts & Links</h3>
-    <div class="contact-icons">
-
-        <a href="mailto:rosemguy@icloud.com" title="Email" class="contact-btn">
-            <svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-        </a>
-
-        <a href="https://t.me/RosemDude" title="Telegram" class="contact-btn">
-            <svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m22 2-7 20-4-9-9-4Z"/>
-                <path d="M22 2 11 13"/>
-            </svg>
-        </a>
-  
-        <a href="https://t.me/linksrosemguy" title="Links" class="contact-btn">
-            <svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-            </svg>
-        </a>
+    <div id="projects" class="tab-content">
+      <h2>Game Projects &amp; Development</h2>
+      <p class="note">Here are the key projects and ongoing developments.</p>
+      <div class="row"><span>ROSEMARY FIELD</span><i></i><a href="https://t.me/rosemfield" target="_blank" rel="noopener">Telegram</a></div>
+      <div class="row"><span>ROSEMARY FIELD <em>[DEMO]</em></span><i></i><a href="https://rosemarydude.itch.io/rosemaryfield" target="_blank" rel="noopener">DOWNLOAD (itch.io)</a></div>
+      <div class="row"><span>North Collective Studio</span><i></i><a href="https://northcollectivestudio.github.io/" target="_blank" rel="noopener">Website</a></div>
+      <div class="row"><span>HakiOS nabu</span><i></i><a href="https://github.com/hxfuxyy/iPadOS-nabu" target="_blank" rel="noopener">GitHub</a></div>
+      <h2>Software Releases</h2>
+      <div class="row"><span>RosemDude Cat Deskpet 2003</span><i></i><a href="https://storage.eversiege.network/shareables/wctqs013warq/RosemDudeCatDeskPet2003-v1.zip" target="_blank" rel="noopener">DOWNLOAD .EXE</a></div>
     </div>
+
+    <div id="music" class="tab-content">
+      <h2>FoxFM Live Radio</h2>
+      <p class="note">Background music will pause when you switch to this tab!</p>
+      <pre id="viz" aria-hidden="true"></pre>
+      <p id="radio-state" role="status">Stopped</p>
+      <button class="key hot" onclick="playRadio()">[ PLAY RADIO ]</button>  <button class="key" onclick="pauseRadio()">[ PAUSE ]</button>
+      <div class="row" style="margin-top:18px"><span>Listen externally:</span><i></i><a href="https://fm.lisikpng.com/FoxFM" target="_blank" rel="noopener">fm.lisikpng.com/FoxFM</a></div>
+    </div>
+
+    <div id="fun" class="tab-content">
+      <h2>Files and Fun</h2>
+      <ul class="custom-list">
+        <li><a href="https://storage.eversiege.network/shareables/5rzwptn4cjmk/SwitchboardOS5.1_iPhone3%2C1_Custom_Untether_Logo.ipsw" target="_blank" rel="noopener">iPhone 4 NONUI FIRMWARE</a></li>
+        <li><a href="https://storage.eversiege.network/uploads/cb6d82d744394e00.mp4" target="_blank" rel="noopener">Meme #1 (MP4)</a></li>
+        <li><a href="https://storage.eversiege.network/shareables/non4ebk9bwyo/durov-3000.mp4" target="_blank" rel="noopener">Durov 3000 (MP4)</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="e l" aria-hidden="true"></div>
+    <nav>
+      <button class="nav-btn active" onclick="openTab(event,'main','Welcome to')"><span>[^]</span>Home</button>
+      <button class="nav-btn" onclick="openTab(event,'projects','Projects of')"><span>[#]</span>Projects &amp; RosemField</button>
+      <button class="nav-btn" onclick="openTab(event,'music','Radio not from')"><span>[~]</span>Fox FM</button>
+      <button class="nav-btn" onclick="openTab(event,'fun','Files from')"><span>[=]</span>Files and Fun</button>
+    </nav>
+    <button id="cat" aria-label="Wake up the cat" title="Wake me up"><pre aria-hidden="true"></pre><span aria-hidden="true"></span></button>
+    <div class="sidebar-contacts">
+      <h3>Contacts &amp; Links</h3>
+      <a href="mailto:rosemguy@icloud.com">[@] Email</a>
+      <a href="https://t.me/RosemDude" target="_blank" rel="noopener">[&gt;] Telegram</a>
+      <a href="https://t.me/linksrosemguy" target="_blank" rel="noopener">[&amp;] Links</a>
+    </div>
+  </div>
 </div>
-
 
 <script>
-const bgMusic = document.getElementById('bg-music');
-const radioStream = document.getElementById('radio-stream');
+const $ = id => document.getElementById(id);
+const bgMusic = $('bg-music'), radio = $('radio-stream');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+bgMusic.volume = 0.4; radio.volume = 0.5;
 
-bgMusic.volume = 0.4;
-radioStream.volume = 0.5;
+/* frames */
+document.querySelectorAll('[data-box]').forEach(b => {
+  const dash = '-'.repeat(300);
+  b.insertAdjacentHTML('beforeend',
+    `<div class="e t" aria-hidden="true">+--[ <b>${b.dataset.box}</b> ]${dash}<i>+</i></div><div class="e b" aria-hidden="true">+${dash}<i>+</i></div><div class="e l" aria-hidden="true"></div><div class="e r" aria-hidden="true"></div>`);
+});
+document.querySelectorAll('.e.l,.e.r').forEach(e => e.textContent = '|\n'.repeat(200));
+document.querySelectorAll('.row i').forEach(e => { e.textContent = '.'.repeat(120); e.setAttribute('aria-hidden', 'true'); });
 
-function openTab(evt, tabName, newTitleText) {
-    const tabContents = document.getElementsByClassName("tab-content");
-    for (let i = 0; i < tabContents.length; i++) {
-        tabContents[i].classList.remove("active");
-    }
+/* the copyright year updates itself */
+$('year').textContent = Math.max(2026, new Date().getFullYear());
 
-    const navBtns = document.getElementsByClassName("nav-btn");
-    for (let i = 0; i < navBtns.length; i++) {
-        navBtns[i].classList.remove("active");
-    }
-
-    document.getElementById(tabName).classList.add("active");
-    evt.currentTarget.classList.add("active");
-
-    const dynamicTitleElement = document.getElementById('dynamic-title');
-    dynamicTitleElement.style.opacity = 0; 
-    setTimeout(() => {
-        dynamicTitleElement.innerText = newTitleText;
-        dynamicTitleElement.style.opacity = 1; 
-    }, 200);
-
-    if (tabName === 'music') {
-        bgMusic.pause(); 
-        playRadio();     
-    } else {
-        radioStream.pause(); 
-        if (document.getElementById('warning-popup').style.display === 'none') {
-            bgMusic.play().catch(e => {});
-        }
-    }
+/* tabs */
+let scramble;
+function openTab(evt, name, title) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.toggle('active', t.id === name));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === evt.currentTarget));
+  const el = $('dynamic-title'); let n = calm ? title.length : 0;
+  clearInterval(scramble);
+  scramble = setInterval(() => {
+    el.textContent = title.slice(0, n) + [...title.slice(n)].map(c => c === ' ' ? ' ' : '#%&@*+=?/'[Math.random() * 9 | 0]).join('');
+    if (n++ >= title.length) clearInterval(scramble);
+  }, 30);
+  if (name === 'music') { bgMusic.pause(); playRadio(); }
+  else { radio.pause(); if ($('warning-popup').hidden) bgMusic.play().catch(() => {}); }
 }
-
-function playRadio() { radioStream.play().catch(e => console.log("Blocked by policy")); }
-function pauseRadio() { radioStream.pause(); }
-
 function closeAd() {
-    document.getElementById('warning-popup').style.display = 'none';
-    bgMusic.play().catch(e => console.log("Autoplay blocked"));
+  $('warning-popup').hidden = true; $('warning-popup').style.display = 'none';
+  if (radio.paused) bgMusic.play().catch(() => {});
 }
 
-function runAway() {
-    const x = document.getElementById('run-away-x');
-    const sfx = document.getElementById('sfx-run');
-    sfx.currentTime = 0; 
-    sfx.play().catch(e => {});
-    
-    const randomX = Math.floor(Math.random() * 150) - 75;
-    const randomY = Math.floor(Math.random() * 80) - 20;
-    x.style.transform = `translate(${randomX}px, ${randomY}px)`;
+/* radio with a real spectrum */
+let ctx, an, bins;
+function playRadio() {
+  bgMusic.pause();
+  if (!ctx) try {
+    ctx = new AudioContext(); an = ctx.createAnalyser(); an.fftSize = 128; bins = new Uint8Array(an.frequencyBinCount);
+    ctx.createMediaElementSource(radio).connect(an); an.connect(ctx.destination);
+  } catch (e) { an = null; }
+  ctx?.resume();
+  if (radio.error) radio.load();
+  $('radio-state').textContent = 'Connecting...';
+  radio.play().catch(() => { if (radio.paused && !radio.error) $('radio-state').textContent = 'Press PLAY RADIO to start'; });
 }
+function pauseRadio() { radio.pause(); }
+radio.onplaying = () => $('radio-state').textContent = '(*) ON AIR';
+radio.onpause = () => $('radio-state').textContent = 'Paused';
+radio.onerror = () => $('radio-state').textContent = 'Radio is not responding, try again later';
+function viz() {
+  const R = 7, C = 22, rows = [];
+  if (an && !radio.paused) an.getByteFrequencyData(bins); else bins?.fill(0);
+  for (let y = R; y > 0; y--) { let s = '';
+    for (let x = 0; x < C; x++) { const h = bins ? bins[x * 2] / 255 * R : 0; s += h >= y ? '##' : h > y - .6 ? '::' : y === 1 ? '__' : '  '; }
+    rows.push(s); }
+  $('viz').textContent = rows.join('\n');
+}
+viz(); setInterval(() => { if ($('music').classList.contains('active')) viz(); }, 70);
 
-function warnUser() {
-    console.log("%cSTOP!", "color: red; font-size: 30px; font-weight: bold;");
-}
-document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
-document.onkeydown = function(e) {
-    if( e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 73 || e.keyCode == 74 || e.keyCode == 67)) || (e.ctrlKey && e.keyCode == 85) ) {
-        warnUser();
-        return false;
-    }
+/* cat, traced from RosemaryDude's drawings: sleeps, click to wake it up */
+const CATS = {
+  "sleep": "\n\n\n\n\n\n\n                                         :+##@@@@@@@@@@@@@#\n                                     +#@@@@@@@#+:  :++##@@@@#\n                     :#@@##+      +@@@@@#:                 #@+\n                :#@@@#+++++##@###@#+:                       #@\n               @@#           @@@@@+                          @#\n              @@:              ::@@#                         @@\n             +@+                  #@#                        @@\n             @@                    #@+                      +@+\n             @#                     @@:                    +@@\n             @@                      @@                    @@+\n          #@@@@:                      @#                    +@@:\n        +@@                           #@         +@@          #@+\n        @@                            +@:       +@@@           @@\n       +@                              @+      +@@#@            @@\n       #@                              @:     :@@ #@            +@+\n       #@                             +@      @@  @@             @@\n       +@                             #@     @@   @@              @@\n        @#                            @@  #@@#   :@@              +@\n        +@+                           @++@@     :@@#              +@\n         @@                          +@#@@     :@@@#              @@\n          @@                         @@@#     :@@ @#             @@\n          :@@                     :#@@@@@@+  :@@  @#           :@@:\n           +@#                   @@@@@##@@@@@@@   @+         :@@@:\n            #@#               +@@@@@+     :@@@@   @+        :@@+\n             +@@#:        +##@@@@@#:          #@+ @+         #@+\n            +@@#@@@@#:   #@@@@:                +@#@           #@\n           #@@   +@@@@@@@@@@@:               +  @@@           +@\n          :@#        :++#@@:         :###@@@@@+ @#            #@\n          +@:           #@++#+###:   @@@@@@##+ :@:            @#\n           @@: :##      #@ #@@@@@#             #@            @@\n           :@@@@@@      #@         :@:         @#         :@@@+\n              :@@       :@#+   ####@@@#@## ::+@#       +@@@+:\n              :@@@@@@@@@@@@@@@ ::#+      +@@@@@@+:     #@@\n               #@@@@@@@@@@@@@@@@@#+++#@@@@@+++#@@@@@#+#@@@\n                            @@#@@@@@@@@@+        :#@@@@@@@@+\n                           @@#    @+  @@           +@+: @@@@@:\n                          @@:    @@:  #@           @@   @@@+@@+\n                        :@@#   @@@+   :@          +@+   ++@  @@#\n                      :#@++  :@##:     @+        #@+      @#  :#@+\n                     #@@               #@      @@@@#      @@    :@#\n                    @@#           +@          +@@@@@@     @#     #@\n                  @@@@:          :@@          @@   +@@: @@@:      @+\n                 #@@#@@@#      ::@@+         @@:    :@#@@@@       @#\n                :@##  +@@@@#: +@@@@        @@@@    :+@@@@@+       @#\n                @@       #@@@@@@@@@@#:::  #@@@@@@@@@@@#@##       :@:\n               #@:       :#@@++@@#:++###:#@++  ::::  #@#        :@#\n               @@    :#@@@#   @@@       @@         :@@:        +@#\n               #@@@@@@@@#    +@++      @@:        :@@         +@@\n                +###+:       @@      +@@:        +@@         +@@\n                             @#    :@@@         #@@         +@@\n                             @@@@@@@@+         @@#         #@@\n                              +####:          @@+       ::@@#\n                                          :##@#    :+#@@##+\n                                         #@@@  :#@@@@+\n                                        +@@@@@@@@@+\n                                         @@@@@#+",
+  "sit": "\n\n\n\n\n\n\n\n\n\n                                      :++##@@@@@@@@@#+\n                                   #@@@@#:          +@+\n                  ##@@@@@@@+     #@@@:              @@\n                 @@@@@###@@@@@#@@@#                #@:\n                @@::        +@@@@                  @@\n               :@+          +@@@@                 +@:\n               @@              @@@                @@@@\n           ++++@:              ::@+               ++:#@+\n         +@@@@@@#                @@                   +@##\n         @@   +@@                @@           :#       #@@:\n        +@:                      #@          +@@:       @@@\n        #@                       :@        ++@@@:         @@\n        #@                       :@:      #@@@#@          +@:\n        #@                       :@:     @@## @@           @#\n        +@                       :@:  :#@#:::@@@           @#\n        :@:                      +@  @@#  +@@#@#          +@       +:\n         @#                      #@:@@+  :@@@ @+          @@      :@@\n         @@                      @@@@    @@  :@:        @@@:      @@#\n         :@:                   ++@@#    @@   #@        +@@#      :@@#\n          @@                  +@@@+    @@    @@        :@@@      @@@+\n          +@+                 @@@@#:  @@:    @#         ++@#    :@#@:\n         :+@@#+              #@++++#@@@#+  ::@            @@    @##@\n        +@@: #@@           :@@         #@@@##@            @@   @@ @@\n        @@    +@@@++     #@@@     :      +@@@@            @#  +@+ @#\n       +@:      #@@@@##@@@@@     +@        @@@            @#  @@  @+\n       #@         ::@@@@@#+@:    +@       :@@+        +@@@@: @@  +@\n       #@+           @#   #@     +@        @@+        @@##+ +@+  #@\n        @@@#         @+   #@     #@        @@+       :@:   :@#   @@\n          +@#        @+   :#     :#       :@@:       :@:  #@+    @+\n          +@:        @@     +@@++         @@@         @@@@@     @@\n          #@         #@    @@@@@@@@@@    @@::        @@@##     #@+\n          +@+         @#:@@@@ :@@@@##   @@++++++:  @@@@       :@#\n           @@+        #@###:@+@@@     :@@+ @@@@@@@@@@#        @@\n            @@@@+      #@@+:@@@## :#@@@@@@@@@@+ :##+         @@\n             +@@@@@@@@@+#@@@@@@@@@@@@#+:@@+##@@@            #@+\n                 ::::: @@  :@+    @@   :@+    :@@          #@:\n                       @@   @+    @@   +@       @#      ::@@\n                       @#   @#    #@   #@       @@     +@@@\n                       @#   @@    +@   @@       @@   #@@@@\n                       @#   #@    :@:  @@       #@ +@@@:\n                       @#   :+     @   @#       #@@@@:\n                       @#            +@@@@@##   +@@+\n                       @@    #+     :@#+++@@@++##@:\n                       #@    @@      @:   @@@@@+:@:\n                       #@    @@      @#   @++   :@:\n                       +@    @@++:++#@@  :@::   :@:\n                       :@#@@@@@@@@@@@@@   @++   +@\n                       :@+###@@##    #@   @##   @@\n                       :@:   #@@@    #@   @@@  :@#\n                       +@    @@@@    @@   +@@+:@#\n                        @@:+@@:@@@  @@:    ##@@@\n                        +@@@@  ##@@@@+       :+\n                          :      +##",
+  "scared": "\n\n                                     :+####++::\n                     :++###+: +###@@###++++#####@@##+\n                  ##@@@#+:+@@@@##                  #@@:\n                 @@@@       +@@                      @#\n               :@@::         :@@@                   +@:\n              :@@             :@@#                  @@#\n              @@               @@@                   #@@##\n             #@                ++@                     @@@@\n         +##@@@                  @+                     ::#@#\n       +@@#  ::                  @#                         @@\n     ::@@                        @@                         :@#\n     @@@                         @@                          #@:\n    #@@:                         @@                           @@\n    @##                          @@           #@              +@+\n   #@                            @@        ::@@@:              @@\n   @#                            @@      +@@@++@:              :@:\n   @+                            @#    #@@:   #@                @#\n   @:                            @#  #@@#    #@@                @+\n   @:                            @##@@#    @@@@@               #@\n   @+                          ::@@@#    :@@@+@#              +@#\n   @#                          @@@@     #@@  :@:             +@@   :@@@@@@@\n   @@                          @@@     #@#   +@             @@@#@@@@@@@@@@@#\n    @##                       @@@    #@#:    @@         ++@@#@@#+:+#+     @@\n     @@@#                    @@::::+@@       @+        @@@@@@@            @#\n    +@@@@@:                :@@@@@@@@@#     ++@         :@@@#:             @#\n  +@@@@##@@@:             +@@@+:::@@@@@+   @@@            @@#            #@:\n +@@:     #@@@#          #@@          @@+  @@+             #@+          @@#\n @@         +@@@@@@@#@@@@@@            @@:#@@               @@          #@#\n#@             +#@@@@@@@@@@             @@@@@               +@:          #@\n#@+               ::@##@+:#@     :#@@@   @@::                @#          +@\n #@@#+++:         @@@+@#  +@:    @@  @#  @@                  @@          +@\n  :#@@@@@+        @@++@@::@@   ++@@#:@+  @@::                @#          #@\n       #@        :@@: :@@@@:   ##@@#@@   @@                  @#         +@#\n     ::@#         @@#   ++       @@@@:   @@                 +@:         @@\n     @@@          @@@         +####+    :@+                 @@          +@:\n    :@@+          ::@#     :@@@@@@@@@#  @@        :+#+++++#@@:           @#\n    #@@             :@#+ :@#+:      +@@@@#     :@@#+++####++            +@+\n     @@@@@@#+:        #@@@#++:    +#@@@@@@+    @@                       @#\n       +#@@@@@@@#:      +@@@@@@@@@@@@@#@@@+    #@#                     #@\n             :+@@@@@#+@@+@@@ :+##@##+ :@@@@##   #@+                    @@\n                 +@@@@@@@@@#   @@@     :@##@@@#+:@@                :@##@+\n                     @@: +@:  +@@:     @@    #@@@@#                +@@@#\n                    :@+  @@   @@@     :@#     @@:                   @##\n                    @#  +@:  #@::     @#      +@#                  :@##\n                  ##@   #+  :@+      @@        +@:               :@@@\n                  @@#       #@      :@+        :@:              #@@+\n                 +@@:              :@@@@@      :@:            +@@#\n                 #@@     #+       @@@@##@#    +@@         :+#@@@\n                 @##    +@#      #@#    @#    @@@       ##@@@@:\n                :@++    @@       @#    :@+    #@#       ##@:\n                @@     #@#     @@@     @#     @##@##++#@@@+\n               +@@++  :@@     @@@     @@     @@   :+##:\n               @@@@@@#@@+    +@++    +@+   @@@\n               @# ::@@@@@#:  @@      @@   #@@+\n              +@:   +@@@@@@@@@:     #@@@@@@@@:\n              @@  ++@@@#  :@@@      @@#@@@@##\n              @# #@@@:@:   @@      +@:  @@:\n             #@@@#++ :@:  #@       @# +@#\n              +       @+ @@       +@#@@:\n                      @@#@+       @@@@\n                      +@@#        #@+"
 };
+let pose = 'sleep', zz = 0, catTimers = [];
+function cat() {
+  $('cat').firstChild.textContent = CATS[pose];
+  $('cat').lastChild.textContent = pose === 'sleep' ? ['', '\n\nz', '\n z\nz', '  Z\n z\nz'][zz] : '';
+}
+function setPose(p) { pose = p; zz = 0; cat(); }
+$('cat').onclick = () => {
+  catTimers.forEach(clearTimeout); setPose('scared');
+  catTimers = [setTimeout(setPose, 1300, 'sit'), setTimeout(setPose, 5000, 'sleep')];
+};
+if (calm) zz = 3;
+cat();
+if (!calm) setInterval(() => { zz = (zz + 1) % 4; cat(); }, 800);
 
-setInterval(function() {
-    const startTime = performance.now();
-    debugger; 
-    const endTime = performance.now();
-    if (endTime - startTime > 100) {
-        document.body.innerHTML = `
-            <div style="background:black; color:red; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-family:monospace;">
-                <h1>DEV TOOLS DETECTED!</h1>
-                <p style="font-size:1.8em;">WTF ARE YOU DOING HERE? Please just go back</p>
-                <img src="https://storage.eversiege.network/shareables/non4ebk9bwyo/wtfareyoudoinghere.png" width="200" onerror="this.src='https://dick.eversiege.pics/uploads/wtfareyoudoinghere.png'">
-                <button onclick="location.reload()" style="margin-top:20px; padding:10px 20px; cursor:pointer; font-weight:bold;">GO BACK</button>
-            </div>
-        `;
+/* background: purple clouds drawn with characters */
+const cv = $('bg'), g = cv.getContext('2d'), SH = ' .:-=+*#%@', COL = ['#2c0b4d', '#4a1080', '#7417b0', '#a424d0'];
+let W, H, cw, t = 0;
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d;
+  g.setTransform(d, 0, 0, d, 0, 0); g.font = '14px "DejaVu Sans Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace'; g.textBaseline = 'top'; cw = g.measureText('M').width; draw();
+}
+function draw() {
+  g.clearRect(0, 0, W, H);
+  const cols = Math.ceil(W / cw);
+  for (let y = 0; y * 17 < H; y++) {
+    const L = ['', '', '', ''];
+    for (let x = 0; x < cols; x++) {
+      const u = x * .045, v = y * .1;
+      const a = Math.sin(u + t) + Math.sin(v * 1.3 - t * .7 + Math.sin(u * .8) * 1.6) + Math.sin((u + v) * .9 + t * .5) + Math.sin(Math.hypot(u - 4, v - 3) * 1.7 - t) + .5 * Math.sin(u * 3.1 + v * 2.3 + t);
+      const k = Math.max(0, Math.min(.999, (a + 2.4) / 6.4)), l = k * 4 | 0, c = SH[k * 10 | 0];
+      for (let i = 0; i < 4; i++) L[i] += i === l ? c : ' ';
     }
-}, 1000);
+    L.forEach((s, i) => { if (s.trim()) { g.fillStyle = COL[i]; g.fillText(s, 0, y * 17); } });
+  }
+}
+addEventListener('resize', size); size();
+if (!calm) setInterval(() => { if (!document.hidden) { t += .035; draw(); } }, 90);
 </script>
-
 </body>
 </html>
